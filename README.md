@@ -5,6 +5,7 @@
 ## 🚀 Getting Started
 
 1. **Clone the provided repository**
+
    ```bash
    git clone https://github.com/Neerajvs32/Test1.git
    ```
@@ -26,24 +27,26 @@
 This project is part of the **CertifyMe Full Stack Intern Assessment**. The repository already contains a complete Admin UI. Your responsibility is to **build the backend and connect it with the existing frontend**.
 
 ### Objectives
+
 - Build backend APIs using Flask
 - Connect frontend with backend
 - Store and retrieve data from database
 - Make the application fully functional
 
 ### 🔗 Original Repository
+
 [https://github.com/Neerajvs32/Test1](https://github.com/Neerajvs32/Test1)
 
 ---
 
 ## ⚙️ Tech Stack
 
-| Layer | Technology |
-|---|---|
-| Backend | Python |
-| Framework | Flask |
-| Database | SQLite / MySQL / PostgreSQL |
-| Frontend | Pre-built Admin UI |
+| Layer     | Technology                  |
+| --------- | --------------------------- |
+| Backend   | Python                      |
+| Framework | Flask                       |
+| Database  | SQLite / MySQL / PostgreSQL |
+| Frontend  | Pre-built Admin UI          |
 
 ---
 
@@ -51,19 +54,21 @@ This project is part of the **CertifyMe Full Stack Intern Assessment**. The repo
 
 ---
 
-### ✅ Task 1 — Authentication *(Day 1)*
+### ✅ Task 1 — Authentication _(Day 1)_
 
 ---
 
 #### US-1.1 — Admin Sign Up
 
 **Required Fields**
+
 - Full Name
 - Email
 - Password
 - Confirm Password
 
 **Validations**
+
 - All fields mandatory
 - Email must be valid
 - Password minimum 8 characters
@@ -71,6 +76,7 @@ This project is part of the **CertifyMe Full Stack Intern Assessment**. The repo
 - Email must be unique
 
 **Expected Result**
+
 - Save admin account
 - Redirect to Login page
 
@@ -79,25 +85,28 @@ This project is part of the **CertifyMe Full Stack Intern Assessment**. The repo
 #### US-1.2 — Admin Login
 
 **Fields**
+
 - Email
 - Password
 - Remember Me checkbox
 
 **Rules**
+
 - Show generic error on failure:
   ```
   Invalid email or password
   ```
 
 **Expected Result**
+
 - Redirect to dashboard
 - Load opportunities created by the admin
 
 **Session Handling**
 
-| Condition | Behaviour |
-|---|---|
-| Remember Me checked | Long-lived session |
+| Condition             | Behaviour                        |
+| --------------------- | -------------------------------- |
+| Remember Me checked   | Long-lived session               |
 | Remember Me unchecked | Session ends when browser closes |
 
 ---
@@ -105,20 +114,23 @@ This project is part of the **CertifyMe Full Stack Intern Assessment**. The repo
 #### US-1.3 — Forgot Password
 
 **Requirements**
+
 - Admin enters their email
 - Always show the same success message (regardless of whether email exists)
 
 **Behaviour**
+
 - Generate reset link internally
 - No email sending required
 
 **Security**
+
 - Reset link expires after **1 hour**
 - Expired link shows an error
 
 ---
 
-### ✅ Task 2 — Opportunity Management *(Day 2)*
+### ✅ Task 2 — Opportunity Management _(Day 2)_
 
 > All opportunities must be stored in the database, linked to the logged-in admin, and must never use hardcoded data.
 
@@ -127,6 +139,7 @@ This project is part of the **CertifyMe Full Stack Intern Assessment**. The repo
 #### US-2.1 — View All Opportunities
 
 **Each opportunity card must display:**
+
 - Opportunity Name
 - Category
 - Duration
@@ -134,6 +147,7 @@ This project is part of the **CertifyMe Full Stack Intern Assessment**. The repo
 - Description
 
 **Rules**
+
 - Show only the logged-in admin's opportunities
 - Remove all demo / hardcoded cards
 - Show an empty state if no opportunities exist
@@ -143,18 +157,21 @@ This project is part of the **CertifyMe Full Stack Intern Assessment**. The repo
 #### US-2.2 — Add New Opportunity
 
 **Required Fields**
+
 - Opportunity Name
 - Duration
 - Start Date
 - Description
-- Skills to Gain *(comma separated)*
+- Skills to Gain _(comma separated)_
 - Category
 - Future Opportunities
 
 **Optional Field**
+
 - Maximum Applicants
 
 **Category Options**
+
 - Technology
 - Business
 - Design
@@ -163,6 +180,7 @@ This project is part of the **CertifyMe Full Stack Intern Assessment**. The repo
 - Other
 
 **Expected Result**
+
 - Validate all required fields
 - Save opportunity to database
 - Link opportunity to logged-in admin
@@ -201,3 +219,30 @@ This project is part of the **CertifyMe Full Stack Intern Assessment**. The repo
 - Delete permanently from the database
 - Remove from UI immediately **without page refresh**
 - Only the creator admin can delete their own opportunity
+
+---
+
+## ▶️ Local Run Instructions
+
+1. Install dependencies:
+
+   ```bash
+   python -m pip install -r requirements.txt
+   ```
+
+2. Start the app:
+
+   ```bash
+   python app.py
+   ```
+
+3. Open in browser:
+   ```
+   http://127.0.0.1:5000
+   ```
+
+### Notes
+
+- SQLite database is created automatically on first run.
+- Password reset links are logged to the server console.
+- API endpoints are available under `/api/auth/*` and `/api/opportunities/*`.
